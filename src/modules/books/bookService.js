@@ -1,3 +1,4 @@
+import {generateId} from "../../utils/idGenerator.js";
 const books =[
     {
         id: "Book-0001",
@@ -31,7 +32,6 @@ const books =[
 
     },
 {
-
         id: "Book-0004",
         title: " Harry Potter and the Order of the Phoenix",
         author: "j.k Rowling",
@@ -42,18 +42,74 @@ const books =[
 
     },
     {
-
         id: "Book-0005",
-        title: " The Kite Runner",
+        title: "The Kite Runner",
         author: "Khaled Hosseini",
         genre: "Novel",
         year: 2003,
         totalCopies:5,
         availableCopies: 2
+    }
+]
+export function getAllBooks() {
+    return books;
+}
 
+export function getBookById(id) { 
+    return books.find(book => book.id === id);}
+
+    export function searchBooks(query){
+        const searchTerm = query.toLowerCase();
+        return books.filter(book => 
+            book.title.toLowerCase().includes(searchTerm) ||
+            book.author.toLowerCase().includes(searchTerm) );
     }
 
+    export function isBookAvailable(id) {
+        const book = getBookById(id);
+        return book !== undefined && book.availableCopies > 0;
 
+    }
+   export function addBook(bookData) {
+    if(
+        !bookData.title || !bookData.author || !bookData.genre || !bookData.year || !bookData.totalCopies) {
+    return {
+        ok: false,
+        message: "Please fill in all book information"
+    };
+}
+const duplicate = books.find(
+    book=> book.isbn === bookData.isbn
+);
+if(duplicate) {
+    return {
+        ok: false,
+        message: "A book with the same ISBN already exists"
+    };
+} 
+if (bookData. totalCopies <=0) {
+    return{
+        ok: false,
+        message: "Copies must be greater than zero"
+    };
+}
+const newBook = {
+    id: generateId("Book", books),
+    title: bookData.title.trim(),
+    author: bookData.author.trim(),
+    genre: bookData.genre,
+    year: Number(bookData.year),
+    totalCopies: Number(bookData.totalCopies),
+    isbn: bookData.isbn,
+    availableCopies: Number(bookData.totalCopies)};
 
-]
-console.log(books)
+    books.push(newBook);
+    return {
+        ok: true,
+        message: "Book added successfully",
+        book: newBook,
+        data:newBook
+    };
+
+   }
+
