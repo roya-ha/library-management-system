@@ -1,6 +1,13 @@
 import { ask, closeInput } from "./utils/input.js";
 import { login } from "./auth.js";
 
+import { memberMenu } from "./modules/members/memberService.js";
+import { bookMenu } from "./modules/books/bookService.js";
+import { loanMenu } from "./modules/loans/loanService.js";
+import { reservationMenu } from "./modules/reservations/reservationService.js";
+import { fineMenu } from "./modules/fines/fineService.js";
+import { reportMenu } from "./modules/reports/reportService.js";
+
 function showMenu() {
     console.log("=====================================");
     console.log("      Library Management system");
@@ -41,3 +48,62 @@ async function librarianLogin() {
     console.log("Too many failed attempts. Access denied.");
     return false;
 }
+
+async function main() {
+    try {
+        const loggedIn = await librarianLogin();
+
+        if(!loggedIn) {
+            return;
+        }
+
+        let running = true;
+
+        while(running) {
+            showMenu();
+
+            const choice = await ask("Choose an option: ");
+
+            switch(choice) {
+                case "1":
+                    await memberMenu(ask);
+                    break;
+
+                case"2":
+                    await bookMenu(ask);
+                    break;
+
+                case"3":
+                    await loanMenu(ask);
+                    break;
+
+                case"4":
+                    await reservationMenu(ask);
+                    break;
+
+                case"5":
+                    await fineMenu(ask);
+                    break;
+
+                case"6":
+                    await reportMenu(ask);
+                    break;
+
+                case"0":
+                    running = false;
+                    break;
+
+                default:
+                    console.log("Invalid choice. Try again.");
+            }
+        }
+
+        console.log("\nGoodbye!");
+    } catch(error) {
+        console.log("An error occurred: ", error.message);
+    } finally {
+        closeInput();
+    }
+}
+
+main();
