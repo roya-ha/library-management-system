@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { json } from 'stream/consumers';
 import {fileURLToPath} from 'url';
  const _dirname= path.dirname(fileURLToPath(import.meta.url));
  const DATA_FOLDER = path.join(_dirname, '../data');
