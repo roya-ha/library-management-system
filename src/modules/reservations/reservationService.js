@@ -11,3 +11,62 @@ function loadReservations() {
 function saveReservations(list) {
     writeData("reservations.json", list);
 }
+
+export function placeReservation(memberId, bookId) {
+    const member = getMemberById(memberId);
+
+    if (!member || member.status !== "active") {
+        return {
+            ok: false,
+            message: "Member not found or inactive"
+        };
+    }
+
+    if (!getBookById(bookId)) {
+        return {
+            ok: false,
+            message: "Book not found"
+        };
+    }
+
+    if (isBookAvailable(bookId)) {
+        return {
+            ok: false,
+            message: "A copy is available. Borrow it instead."
+        };
+    }
+
+    const list = loadReservations();
+
+    const alreadyReserved = list.some((r) =>
+        r.memberId === memberId && r.bookId === bookId  &&
+        (r.status === "waiting" || r.status === "ready")
+    );
+
+    if (alreadyReserved) {
+        return {
+            ok: false,
+            message: "You have already reserved this book."
+        };
+    }
+
+    const reservation = {
+        id: idGenerator("RES", list),
+        memberId,
+        bookId,
+        reservationDate: getToday(),
+        status: "waiting"   
+    };
+
+    list.push(reservation);
+
+    saveReservations(list);
+
+    const position = getQueueForBook(bookId).length;
+
+    return {
+        ok: true,
+        message: "Reserved. Your position in the queue is " + position,
+        data: reservation
+    };
+}
