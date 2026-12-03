@@ -24,8 +24,8 @@ function isOverdue(dueDate) {
 }
 
 function getDaysOverdue(dueDate) {
-    const today = new Date();
-    const due = new Date(dueDate);
+    const today = new date();
+    const due = new date(dueDate);
 
     const difference = today - due;
     
