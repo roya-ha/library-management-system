@@ -38,8 +38,8 @@ export function placeReservation(memberId, bookId) {
 
     const list = loadReservations();
 
-    const alreadyReserved = list.some((r) =>
-        r.memberId === memberId && r.bookId === bookId  &&
+    const alreadyReserved = list.some(
+        (r) => r.memberId === memberId && r.bookId === bookId &&
         (r.status === "waiting" || r.status === "ready")
     );
 
@@ -69,4 +69,14 @@ export function placeReservation(memberId, bookId) {
         message: "Reserved. Your position in the queue is " + position,
         data: reservation
     };
+}
+
+export function getAllReservations() {
+    return loadReservations();
+}
+
+export function getQueueForBook(bookId) {
+    return loadReservations().filter(
+        (r) => r.bookId === bookId && r.status === "waiting"
+    );
 }
