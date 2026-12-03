@@ -1,5 +1,5 @@
 import {generateId} from "../../utils/idGenerator.js";
-const books =[
+ export const books =[
     {
         id: "Book-0001",
         title: "Harry Potter and the Deathly Hallows",
@@ -113,3 +113,78 @@ const newBook = {
 
    }
 
+export function updateBook(bookId, updatedData) {
+    const book = books.find(book => book.id === bookId);
+    if (!book) {
+        return {
+            ok: false,
+            message: "Book not found"
+        };
+    }
+    if (updatedData.title) {
+        book.title = updatedData.title.trim();
+    }
+    if (updatedData.author) {
+        book.author = updatedData.author.trim();
+    }
+    if (updatedData.genre) {
+        book.genre = updatedData.genre;
+    }
+    if (updatedData.year) {
+        book.year = Number(updatedData.year);
+    }
+    if (updatedData.isbn) {
+        book.isbn = updatedData.isbn;
+    }
+    if (updatedData.totalCopies !== undefined) {
+        const newTotal = Number(updatedData.totalCopies);
+
+        const borrowedCopies = book.totalCopies - book.availableCopies;
+        if (newTotal < borrowedCopies) {
+            return {
+                ok: false,
+                message: "Total copies cannot be less than borrowed copies"
+            };
+        }
+    const addedCopies = newTotal - book.totalCopies;
+    book.availableCopies += addedCopies;
+    book.totalCopies = newTotal;}
+
+    return {
+        ok: true,
+        message: "Book updated successfully",
+        data: book
+    };
+}
+
+export function removeBook(bookId) {
+    const bookIndex = books.findIndex(book => book.id === bookId);
+    if (bookIndex === -1) {
+        return {
+            ok: false,
+            message: "Book not found"
+        };
+    }
+    books.splice(bookIndex, 1);
+    return {
+        ok: true,
+        message: "Book removed successfully"
+    };
+    
+}
+export function addCopy(bookId)
+{
+    const book = books.find(book => book.id === bookId);
+    if (!book) {
+        return {
+            ok: false,
+            message: "Book not found"
+        };
+    }
+    book.totalCopies += 1;
+    book.availableCopies += 1;
+    return {
+        ok: true,
+        message: "Copy added successfully",
+        data: book
+    };}
