@@ -1,12 +1,12 @@
 import { ask, closeInput } from "./utils/input.js";
 import { login } from "./auth.js";
 
-import { memberMenu } from "./modules/members/memberService.js";
-import { bookMenu } from "./modules/books/bookService.js";
-import { loanMenu } from "./modules/loans/loanService.js";
-import { reservationMenu } from "./modules/reservations/reservationService.js";
-import { fineMenu } from "./modules/fines/fineService.js";
-import { reportMenu } from "./modules/reports/reportService.js";
+import { memberMenu } from "./modules/members/memberMenu.js";
+import { bookMenu } from "./modules/books/bookMenu.js";
+import { loanMenu } from "./modules/loans/loanMenu.js";
+import { reservationMenu } from "./modules/reservations/reservationMenu.js";
+import { fineMenu } from "./modules/fines/fineMenu.js";
+import { reportMenu } from "./modules/reports/reportMenu.js";
 
 function showMenu() {
     console.log("=====================================");
@@ -25,9 +25,9 @@ async function librarianLogin() {
     let attempts = 3;
 
     while (attempts > 0) {
-            console.log("=====================================");
-            console.log("           Librarian Login");
-            console.log("=====================================");
+        console.log("=====================================");
+        console.log("           Librarian Login");
+        console.log("=====================================");
 
         const username = await ask("Username: ");
         const password = await ask("Password: ");
