@@ -1,4 +1,4 @@
-import { idGenerator } from "../../utils/idGenerator.js";
+import { generateId } from "../../utils/idGenerator.js";
 import { getToday } from "../../utils/dateHelper.js";
 import { readData, writeData } from "../../utils/fileManager.js";
 import { getMemberById } from "../members/memberService.js";
@@ -51,7 +51,7 @@ export function placeReservation(memberId, bookId) {
     }
 
     const reservation = {
-        id: idGenerator("RES", list),
+        id: generateId("RES", list),
         memberId,
         bookId,
         reservationDate: getToday(),
@@ -103,4 +103,31 @@ export function fulfillReservation(bookId) {
     saveReservations(list);
 
     return first;
+}
+
+export function completeReservation(memberId, bookId) {
+    const list = loadReservations();
+
+    const reservation = list.find(
+        (r) => r.memberId === memberId &&
+         r.bookId === bookId &&
+         r.status === "ready"
+    );
+
+    if (!reservation) {
+        return {
+            ok: false,
+            message: "Ready reservation not found",
+        };
+    }
+
+    reservation.status = "completed";
+
+    saveReservations(list);
+
+    return {
+        ok: true,
+        message: "Reservation completed",
+        data: reservation
+    };
 }
