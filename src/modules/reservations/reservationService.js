@@ -131,3 +131,39 @@ export function completeReservation(memberId, bookId) {
         data: reservation
     };
 }
+
+export function cancelReservation(reservationId) {
+    const list = loadReservations();
+
+    const reservation = list.find(
+        (r) => r.id === reservationId
+    );
+
+    if (!reservation) {
+        return {
+            ok: false,
+            message: "Reservation not found"
+        };
+    }
+
+    if (reservation.status === "canceled" || reservation.status === "completed") {
+        return {
+            ok: false,
+            message: "This reservation cannot be canceled"
+        };
+    }
+
+    const previousStatus = reservation.status;
+    reservation.status = "canceled";
+    saveReservations(list);
+
+    if (previousStatus === "ready") {
+        fulfillReservation(reservation.bookId);
+    }
+
+    return {
+        ok: true,
+        message: "Reservation canceled successfully",
+        data: reservation
+    };
+}
