@@ -9,7 +9,7 @@ import { fineMenu } from "./modules/fines/fineMenu.js";
 import { reportMenu } from "./modules/reports/reportMenu.js";
 
 function showMenu() {
-    console.log("=====================================");
+    console.log("\n=====================================");
     console.log("      Library Management system");
     console.log("=====================================");
     console.log("1. Member Management");
@@ -35,14 +35,15 @@ async function librarianLogin() {
         const result = login(username, password);
 
         if(result.ok) {
-            console.log(result.message);
+            console.log("\n" + result.message);
             return true;
         }
 
         attempts -= 1;
         
-        console.log(result.message);
+        console.log("\n" + result.message);
         console.log(`Attempts remaining: ${attempts}`);
+        console.log("");
     }
 
     console.log("Too many failed attempts. Access denied.");
@@ -62,7 +63,7 @@ async function main() {
         while(running) {
             showMenu();
 
-            const choice = await ask("Choose an option: ");
+            const choice = await ask("\nChoose an option: ");
 
             switch(choice) {
                 case "1":
