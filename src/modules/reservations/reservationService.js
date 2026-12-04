@@ -80,3 +80,27 @@ export function getQueueForBook(bookId) {
         (r) => r.bookId === bookId && r.status === "waiting"
     );
 }
+
+export function getReservationsOfMember(memberId) {
+    return loadReservations().filter(
+        (r) => r.memberId === memberId
+    );
+}
+
+export function fulfillReservation(bookId) {
+    const list = loadReservations();
+
+    const first = list.find(
+        (r) => r.bookId === bookId && r.status === "waiting"
+    );
+
+    if (!first) {
+        return null;
+    }
+
+    first.status = "ready";
+
+    saveReservations(list);
+
+    return first;
+}
