@@ -1,56 +1,27 @@
 import {generateId} from "../../utils/idGenerator.js";
- export const books =[
-    {
-        id: "Book-0001",
-        title: "Harry Potter and the Deathly Hallows",
-        author: "j.k Rowling",
-        genre: "Fantasy",
-        year: 2007,
-        totalCopies:10,
-        availableCopies: 5
-    },
-    {
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-        id: "Book-0002",
-        title: "Harry Potter and the Half-Blood Prince",
-        author: "j.k Rowling",
-        genre: "Fantasy",
-        year: 2005,
-        totalCopies:9,
-        availableCopies: 3
+const booksFilePath = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../data/books.json"
+);
+function loadBooks() {
+  const data = fs.readFileSync(booksFilePath, "utf-8");
 
-    },
-    {
+  return JSON.parse(data);
+}
+export const books = loadBooks();
+function saveBooks() {
+  fs.writeFileSync(
+    booksFilePath,
+    JSON.stringify(books, null, 2),
+    "utf-8"
+  );
+}
 
-        id: "Book-0003",
-        title: "Harry Potter and the Goblet of Fire",
-        author: "j.k Rowling",
-        genre: "Fantasy",
-        year: 2000,
-        totalCopies:8,
-        availableCopies: 4
-
-    },
-{
-        id: "Book-0004",
-        title: " Harry Potter and the Order of the Phoenix",
-        author: "j.k Rowling",
-        genre: "Fantasy",
-        year: 2003,
-        totalCopies:3,
-        availableCopies: 3
-
-    },
-    {
-        id: "Book-0005",
-        title: "The Kite Runner",
-        author: "Khaled Hosseini",
-        genre: "Novel",
-        year: 2003,
-        totalCopies:5,
-        availableCopies: 2
-    }
-]
+ 
 export function getAllBooks() {
     return books;
 }
@@ -73,7 +44,7 @@ export function getBookById(id) {
    export function addBook(bookData) {
     if(
         !bookData.title || !bookData.author || !bookData.genre || !bookData.year || !bookData.totalCopies) {
-    return {
+            return {
         ok: false,
         message: "Please fill in all book information"
     };
@@ -104,6 +75,7 @@ const newBook = {
     availableCopies: Number(bookData.totalCopies)};
 
     books.push(newBook);
+    saveBooks();
     return {
         ok: true,
         message: "Book added successfully",
@@ -149,7 +121,7 @@ export function updateBook(bookId, updatedData) {
     const addedCopies = newTotal - book.totalCopies;
     book.availableCopies += addedCopies;
     book.totalCopies = newTotal;}
-
+    saveBooks();
     return {
         ok: true,
         message: "Book updated successfully",
@@ -166,6 +138,7 @@ export function removeBook(bookId) {
         };
     }
     books.splice(bookIndex, 1);
+    saveBooks();
     return {
         ok: true,
         message: "Book removed successfully"
@@ -183,8 +156,67 @@ export function addCopy(bookId)
     }
     book.totalCopies += 1;
     book.availableCopies += 1;
+    saveBooks();
     return {
         ok: true,
         message: "Copy added successfully",
         data: book
     };}
+
+    export function changeAvailableCopies(bookId, action) {
+        const book = books.find(
+            book => book.id === bookId
+        );
+        if (!book) {
+            return {
+                ok: false,
+                message: "Book not found"
+            };
+        }
+        if (action === "borrow") {
+           if (book.availableCopies === 0) {
+            return {
+             ok: false,
+             message: "No available copies"
+            };
+        }
+
+
+  book.availableCopies -= 1;}
+
+  else if (action === "return") {
+  if (book.availableCopies === book.totalCopies) {
+    return {
+      ok: false,
+      message: "All copies are already available"
+    };
+}
+    book.availableCopies += 1;
+  }
+  else {
+    return {
+        ok: false,
+        message: "Invalid action"
+    };
+}
+saveBooks();
+return {
+    ok: true,
+    message: "Book availability updated successfully",
+    data: book
+};
+}
+export function getBookDetails(bookId) {
+    const book = books.find(book => book.id === bookId);
+    if (!book) {
+        return {
+            ok: false,
+            message: "Book not found"
+        };
+    }
+    return {
+        ok: true,
+        data: book
+    };
+}
+
