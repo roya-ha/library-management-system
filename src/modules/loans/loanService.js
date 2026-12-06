@@ -1,7 +1,25 @@
 import { readData,writeData  } from "../../utils/fileManager.js";
- import { getToday,addDays } from "../../utils/dateHelper.js";
+ import {
+      getToday,
+      addDays,
+      isOverdue
+ } from "../../utils/dateUtils.js";
  import { generateId } from "../../utils/idGenerator.js";
  import { getMemberById } from "../members/memberService.js";
+import {
+    getBookById,
+    isBookAvailable,
+    changeAvailableCopies
+} from "../books/bookService.js";
+import {
+   canMemberBorrow,
+   creatFine}
+   from "../fines/fineService.js";
+
+import {
+   completerReservation,
+   fulfillReservation
+} from "..reservations/reservationService.js";
 
 const LOANS_FILE = "loans.json";
 function loadLoans() {
@@ -41,10 +59,9 @@ function loadLoans() {
          dueDate: addDays(borrowDate, 14),
 
       returnDate: null,
-      status: "active"
+      status: "active",
+      renewed: false
    };
-   loans.push(newLoan);
-   saveLoans(loans);
    return newLoan;
    }
 
@@ -71,28 +88,125 @@ function loadLoans() {
 
       loan.returnDate = getToday();
       loan.status = "returned";
+      const stockUpdate = changeAvailableCopies (loan.bookId,1);
+      if (!stockUpdate.ok){
+         return stockUpdate;
+      }
+
+      const fine = creatFine(loan);
 
       saveLoans (loans);
-      return{
-         success: true,
-         message: "Book returned successfully.",
-         loan:loan
-      };
+      const next = fulfillReservation(loan.bookId);
+      let message = "Book returned.";
+
+if (fine) {
+    message += " Late fine: " + fine.amount + ".";
+}
+
+if (next) {
+    message += " A copy is now waiting for " + next.memberId + ".";
+}
+return {
+    ok: true,
+    message: message,
+    data: {
+        loan: loan,
+        fine: fine,
+        next: next
+    }
+};
+
    }
- export function borrowBook (memberId, bookId) {
+
+  export function renewLoan(loanId) {
+    const loans = loadLoans();
+    const loan = loans.find((l) => l.id === loanId);
+
+    if (!loan) {
+        return { ok: false, message: "Loan not found." };
+    }
+
+    if (loan.status !== "active") {
+        return { ok: false, message: "Only active loans can be renewed." };
+    }
+
+    if (loan.renewed === true) {
+        return { ok: false, message: "This loan has already been renewed." };
+    }
+
+    if (isOverdue(loan.dueDate)) {
+        return { ok: false, message: "Overdue loans cannot be renewed." };
+    }
+
+    loan.dueDate = addDays(loan.dueDate, 14);
+    loan.renewed = true;
+
+    saveLoans(loans);
+
+    return {
+        ok: true,
+        message: "Loan renewed successfully.",
+        data: loan
+    };
+}
+ export function borrowBook(memberId, bookId) {
     const memberCheck = validateMember(memberId);
 
     if (!memberCheck.valid) {
-       return {
-         success: false,
-         message: memberCheck.message
-       };
+        return {
+            success: false,
+            message: memberCheck.message
+        };
     }
-    return{
-      success:false,
-      message: "book availability check is not connected yet."
+   if (!canMemberBorrow(memberId)) {
+    return {
+        success: false,
+        message: "Member has unpaid fines."
     };
- }
+}
+
+    if (!isBookAvailable(bookId)) {
+        return {
+            success: false,
+            message: "No copy of this book is available."
+        };
+    }
+const activeLoans = getLoansOfMember(memberId)
+    .filter(loan => loan.status === "active");
+
+if (activeLoans.length >= 5) {
+    return {
+        success: false,
+        message: "Member cannot borrow more than 5 books."
+    };
+}
+const alreadyBorrowed = activeLoans.some(
+    loan => loan.bookId === bookId
+);
+
+if (alreadyBorrowed) {
+    return {
+        success: false,
+        message: "Member has already borrowed this book."
+    };
+}
+
+const stockUpdate = changeAvailableCopies(bookId, -1);
+
+if (!stockUpdate.ok) {
+    return stockUpdate;
+}
+    const newLoan = createLoanRecord(memberId, bookId);
+    const loans =loadLoans();
+    loans.push(newLoan);
+    saveLoans(loans);
+
+   return {
+    ok: true,
+    message: "Borrowed. Due on " + newLoan.dueDate,
+    data: newLoan
+};
+}
 
  export function getLoanById (id) {
     const loans = loadLoans ();
@@ -109,28 +223,7 @@ function loadLoans() {
     return loans.filter(loan => loan.status === "active");
  }
 export function getOverdueLoans() {
-    const loans = loadLoans();
-    const today = getToday();
-
-    let updated = false;
-
-    const overdueLoans = loans.filter(loan => {
-        if (
-            loan.status !== "returned" &&
-            loan.dueDate < today
-        ) {
-            if (loan.status !== "overdue") {
-                loan.status = "overdue";
-                updated = true;
-            }
-            return true;
-        }
-        return false;
-    });
-
-    if (updated) {
-        saveLoans(loans);
-    }
-
-    return overdueLoans;
+    return loadLoans().filter(
+        (loan) => loan.status === "active" && isOverdue(loan.dueDate)
+    );
 }
