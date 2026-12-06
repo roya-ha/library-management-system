@@ -3,13 +3,13 @@ function getToday() {
 }
 
 function addDays(Date, days) {
-    const result = new Date(date);
+    const result = new Date(Date);
     result.setDate(result.getDate() + days);
     return result;
 }
 
 function getDateDifference(startDate, endDate) {
-    const start = new Date(StartDate);
+    const start = new Date(startDate);
     const end = new Date(endDate);
 
     const difference = end - start;
@@ -19,13 +19,21 @@ function getDateDifference(startDate, endDate) {
 
 function isOverdue(dueDate) {
     const today = new Date();
+    const due = new Date (dueDate);
+    today.setHours(0, 0, 0, 0);
+    due.setHours(0, 0, 0, 0);
 
-    return new Date(dueDate) < today;
+    return due < today;
 }
 
 function getDaysOverdue(dueDate) {
-    const today = new date();
-    const due = new date(dueDate);
+    if (!isOverdue(dueDate)) {
+        return 0;
+    }
+    const today = new Date();
+    const due = new Date(dueDate);
+    today.setHours(0, 0, 0, 0);
+    due.setHours(0, 0, 0, 0);
 
     const difference = today - due;
     
