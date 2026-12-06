@@ -2,8 +2,8 @@ function getToday() {
     return new Date();
 }
 
-function addDays(Date, days) {
-    const result = new Date(Date);
+function addDays(date, days) {
+    const result = new Date(date);
     result.setDate(result.getDate() + days);
     return result;
 }

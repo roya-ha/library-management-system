@@ -1,4 +1,8 @@
 import { getAllMembers } from "../members/memberService.js";
+import {
+    isOverdue,
+    getDaysOverdue
+} from "../../utils/dateHelper.js";
 
 export function getLibraryStatistics(
     members,
@@ -81,3 +85,33 @@ export function getMostActiveMembers() {
     result.sort((a, b) => b.loanCount - a.loanCount);
     return result;
 
+//All currently overdue loans
+export function getOverdueLoans(loans) {
+    const overdueLoans = loans.filter(loan => isOverdue(loan.dueDate))
+    .map(loan => ({
+        ...loan,
+        daysOverdue: getDaysOverdue(loan.dueDate)
+    }));
+
+    overdueLoans.sort((a, b) => b.daysOverdue - a.daysOverdue);
+    return overdueLoans;
+}
+
+// Monthly Loan Statistics
+export function getMonthlyLoanStatistics(loans, year, month) {
+    const monthlyStats = {};
+    loans.forEach(loan => {
+        const date = new Date(loan.borrowDate);
+
+        const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        if (!monthlyStats[month]) {
+            monthlyStats[month] = 0;
+            monthlyStats[month]++;
+        } else {
+            monthlyStats[month] = 1;
+        }
+    });
+    return Object.entries(monthlyStats).map(([month, totalLoans]) => ({ month, totalLoans }));
+}
+
+//Total Revenue Collected from Fines
