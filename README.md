@@ -36,34 +36,7 @@ The application follows a **modular, service-oriented structure**. Each module h
 - **Service layer:** Handles business logic, validation, and data operations.
 - **Menu layer:** Manages user interaction, displays available actions, and communicates with services.
 
-### Core Workflow Integration
-
-The modules are designed to work together through defined service dependencies.
-
-```mermaid
-flowchart TD
-    A[Main Application] --> B[Authentication]
-    A --> C[Members]
-    A --> D[Books]
-    A --> E[Loans]
-    A --> F[Reservations]
-    A --> G[Fines]
-    A --> H[Reports]
-
-    E --> C
-    E --> D
-    E --> F
-    E --> G
-
-    F --> C
-    F --> D
-
-    H --> C
-    H --> D
-    H --> E
-    H --> F
-    H --> G
-```
+This separation keeps business logic independent from the command-line interface and makes individual modules easier to maintain and test.
 
 
 ## Project Structure
