@@ -9,7 +9,8 @@ export function getLibraryStatistics(
 ) {
     const totalMembers = members.length;
     const totalBooks = books.length;
-    const activeLoans = loans.filter(loan => !loan.returned).length;
+    // const activeLoans = loans.filter(loan => !loan.returned).length;
+    const activeLoans = loans.filter(loan => loan.status === "active").lenght;
     const totalReservations = reservations.length;
 
     return {
@@ -32,3 +33,25 @@ export function getMemberStatistics() {
         inactiveMembers
     };
 }
+
+//Most borrowed books
+export function getMostBorrowedBooks(books, loans) {
+    const bookBorrowCount = {};
+
+    loans.forEach(loan => {
+        const bookId = loan.bookId;
+        if (bookBorrowCount[bookId]) {
+            bookBorrowCount[bookId]++;
+        } else {
+            bookBorrowCount[bookId] = 1;
+        }
+    });
+    const result = books.map(book => ({
+        ...book,
+        borrowCount: bookBorrowCount[book.id] || 0
+    }));
+
+    result.sort((a, b) => b.borrowCount - a.borrowCount);
+    return result;
+}
+
