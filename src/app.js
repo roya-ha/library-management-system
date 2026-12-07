@@ -1,5 +1,5 @@
 import { ask, closeInput } from "./utils/input.js";
-import { login } from "./auth.js";
+import { login, logout } from "./auth.js";
 
 import { memberMenu } from "./modules/members/memberMenu.js";
 import { bookMenu } from "./modules/books/bookMenu.js";
@@ -91,6 +91,7 @@ async function main() {
                     break;
 
                 case"0":
+                    logout();
                     running = false;
                     break;
 
