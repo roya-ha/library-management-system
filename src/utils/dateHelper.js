@@ -1,16 +1,22 @@
+function formatDate(dateObj) {
+  return dateObj.toISOString().split("T")[0];
+}
+
 function getToday() {
-    return new Date();
+    return formatDate(new Date());
 }
 
 function addDays(date, days) {
     const result = new Date(date);
     result.setDate(result.getDate() + days);
-    return result;
+    return formatDate(result);
 }
 
 function getDateDifference(startDate, endDate) {
     const start = new Date(startDate);
     const end = new Date(endDate);
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
 
     const difference = end - start;
 
