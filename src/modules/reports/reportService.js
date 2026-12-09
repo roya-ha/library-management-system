@@ -13,7 +13,7 @@ export function getLibraryStatistics(
 ) {
     const totalMembers = members.length;
     const totalBooks = books.length;
-    const activeLoans = loans.filter(loan => loan.status === "active").lenght;
+    const activeLoans = loans.filter(loan => loan.status === "active").length;
     const totalReservations = reservations.length;
 
     return {
@@ -62,7 +62,7 @@ export function getMostBorrowedBooks(books, loans) {
 export function getMostActiveMembers() {
     const members = getAllMembers();
 
-    const loans = []; //Replace with actual loans data when inegrated
+    // const loans = []; //Replace with actual loans data when integrated
 
     const memberLoanCount = {};
 
@@ -79,11 +79,11 @@ export function getMostActiveMembers() {
         ...member,
         loanCount: memberLoanCount[member.id] || 0
     }));
+    result.sort((a, b) => b.loanCount - a.loanCount);
     return result;
 }
 
-    result.sort((a, b) => b.loanCount - a.loanCount);
-    return result;
+
 
 //All currently overdue loans
 export function getOverdueLoans(loans) {
@@ -98,20 +98,54 @@ export function getOverdueLoans(loans) {
 }
 
 // Monthly Loan Statistics
-export function getMonthlyLoanStatistics(loans, year, month) {
+export function getMonthlyLoanStatistics(loans) {
     const monthlyStats = {};
     loans.forEach(loan => {
         const date = new Date(loan.borrowDate);
-
-        const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-        if (!monthlyStats[month]) {
-            monthlyStats[month] = 0;
-            monthlyStats[month]++;
-        } else {
-            monthlyStats[month] = 1;
+        if (Number.isNaN(date.getTime())) {
+            return;
         }
+        const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        if (!monthlyStats[monthKey]) {
+            monthlyStats[monthKey] = 0;
+        }
+        monthlyStats[monthKey]++;
     });
-    return Object.entries(monthlyStats).map(([month, totalLoans]) => ({ month, totalLoans }));
+    return Object.entries(monthlyStats)
+        .map(([month, totalLoans]) => ({ month, totalLoans }))
+      .sort((a, b) => a.month.localeCompare(b.month));
+
+}
+  
+//Total Revenue Collected from Fines
+export function getTotalFinesRevenue(fines) {
+    const paidFines = fines.filter(fine => fine.status === "paid");
+    const totalRevenue = paidFines.reduce((total, fine) => total + Number(fine.amount), 0);
+    return totalRevenue;
 }
 
-//Total Revenue Collected from Fines
+//Books That Have Never Been Borrowed
+export function getNeverBorrowedBooks(books, loans) {
+    const neverBorrowedBooks = books.filter(book => {
+        return !loans.some(loan => loan.bookId === book.id);
+    });
+    return neverBorrowedBooks;
+}
+
+//Members With the Most Unpaid Fines
+export function getMembersWithMostUnpaidFines(fines) {
+    const members = getAllMembers();
+    const result = members.map(member => {
+        const unpaidFines = fines.filter(fine => {
+            return fine.memberId === member.id && fine.status === "unpaid";
+            })
+         });
+         const totalUnpaidFines = unpaidFines.reduce((total, fine) => total + Number(fine.amount), 0);
+         return {
+            ...member,
+            unpaidFinesCount: unpaidFines.length,
+            totalUnpaidFines: totalUnpaidFines
+         }
+         result.sort((a, b) => b.totalUnpaidFines - a.totalUnpaidFines);
+         return result.filter(member => member.totalUnpaidFines > 0);
+}
