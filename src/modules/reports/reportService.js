@@ -59,10 +59,8 @@ export function getMostBorrowedBooks(books, loans) {
 }
 
 // Most active members
-export function getMostActiveMembers() {
+export function getMostActiveMembers(loans) {
     const members = getAllMembers();
-
-    // const loans = []; //Replace with actual loans data when integrated
 
     const memberLoanCount = {};
 
@@ -138,14 +136,14 @@ export function getMembersWithMostUnpaidFines(fines) {
     const result = members.map(member => {
         const unpaidFines = fines.filter(fine => {
             return fine.memberId === member.id && fine.status === "unpaid";
-            })
          });
          const totalUnpaidFines = unpaidFines.reduce((total, fine) => total + Number(fine.amount), 0);
          return {
             ...member,
             unpaidFinesCount: unpaidFines.length,
             totalUnpaidFines: totalUnpaidFines
-         }
+         };
+        });
          result.sort((a, b) => b.totalUnpaidFines - a.totalUnpaidFines);
          return result.filter(member => member.totalUnpaidFines > 0);
-}
+    }
