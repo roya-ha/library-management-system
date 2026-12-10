@@ -5,6 +5,7 @@
         "author": "j.k Rowling",
         "genre": "Fantasy",
         "year": 2007,
+        "isbn": "978-0545010221",
         "totalCopies": 10,
         "availableCopies": 5
     },
@@ -15,6 +16,7 @@
         "author": "j.k Rowling",
         "genre": "Fantasy",
         "year": 2005,
+        "isbn": "978-0545010222",
         "totalCopies": 9,
         "availableCopies": 3
 
@@ -26,6 +28,7 @@
         "author": "j.k Rowling",
         "genre": "Fantasy",
         "year": 2000,
+        "isbn": "978-0545010223",
         "totalCopies": 8,
         "availableCopies": 4
 
@@ -36,6 +39,7 @@
         "author": "j.k Rowling",
         "genre": "Fantasy",
         "year": 2003,
+        "isbn": "978-0545010224",
         "totalCopies": 3,
         "availableCopies": 3
 
@@ -46,6 +50,7 @@
         "author": "Khaled Hosseini",
         "genre": "Novel",
         "year": 2003,
+        "isbn": "978-1594631931",
         "totalCopies": 5,
         "availableCopies": 2
     }
