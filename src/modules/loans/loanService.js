@@ -18,7 +18,7 @@ import {
 
 import {
     canMemberBorrow,
-    createFine
+    calculateFine
 } from "../fines/fineService.js";
 
 import {
@@ -76,9 +76,9 @@ function loadLoans() {
       const loanIndex = loans.findIndex (
          loan => loan.id === loanId);
 
-         if (loanIndex === -1) {
+         if (loanIndex === "return") {
             return {
-               success: false,
+               ok: false,
                message: "loan not found."
             };
          }
@@ -93,12 +93,12 @@ function loadLoans() {
 
       loan.returnDate = getToday();
       loan.status = "returned";
-      const stockUpdate = changeAvailableCopies (loan.bookId,1);
+      const stockUpdate = changeAvailableCopies (loan.bookId,borrow);
       if (!stockUpdate.ok){
          return stockUpdate;
       }
 
-      const fine = creatFine(loan);
+      const fine = calculateFine(loan);
 
       saveLoans (loans);
       const next = fulfillReservation(loan.bookId);
@@ -125,7 +125,7 @@ return {
 
   export function renewLoan(loanId) {
     const loans = loadLoans();
-    const loan = loans.find((l) => l.id === loanId);
+    const loan = loans.find((borrow) => borrow.id === loanId);
 
     if (!loan) {
         return { ok: false, message: "Loan not found." };
@@ -159,20 +159,20 @@ return {
 
     if (!memberCheck.valid) {
         return {
-            success: false,
+            ok: false,
             message: memberCheck.message
         };
     }
    if (!canMemberBorrow(memberId)) {
     return {
-        success: false,
+        ok: false,
         message: "Member has unpaid fines."
     };
 }
 
     if (!isBookAvailable(bookId)) {
         return {
-            success: false,
+            ok: false,
             message: "No copy of this book is available."
         };
     }
@@ -181,7 +181,7 @@ const activeLoans = getLoansOfMember(memberId)
 
 if (activeLoans.length >= 5) {
     return {
-        success: false,
+        ok: false,
         message: "Member cannot borrow more than 5 books."
     };
 }
@@ -191,12 +191,12 @@ const alreadyBorrowed = activeLoans.some(
 
 if (alreadyBorrowed) {
     return {
-        success: false,
+        ok: false,
         message: "Member has already borrowed this book."
     };
 }
 
-const stockUpdate = changeAvailableCopies(bookId, -1);
+const stockUpdate = changeAvailableCopies(bookId,  "return");
 
 if (!stockUpdate.ok) {
     return stockUpdate;

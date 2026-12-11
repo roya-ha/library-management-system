@@ -7,7 +7,7 @@ import {
     getOverdueLoans
 } from "./loanService.js";
 
-export async function runLoanMenu(ask) {
+export async function loanMenu(ask) {
     let back = false;
 
     while (!back) {
