@@ -10,7 +10,7 @@ export async function reservationMenu(ask) {
     let back = false;
     
     while (!back) {
-        console.log("======================================");
+        console.log("\n======================================");
         console.log("             Reservations");
         console.log("======================================");
         console.log("1. Place a reservation");
@@ -20,61 +20,60 @@ export async function reservationMenu(ask) {
         console.log("5. Cancel reservation");
         console.log("0. Back to main menu");
 
-        const choice = await ask("Choose an option: ");
+        const choice = await ask("\nChoose an option: ");
 
         if (choice === "1") {
-            const memberId = await ask("Enter member ID: ");
+            const memberId = await ask("\nEnter member ID: ");
             const bookId = await ask("Enter book ID: ");
 
             const result = placeReservation(memberId, bookId);
 
-            console.log(result.message);
+            console.log("\n" + result.message);
 
         } else if (choice === "2") {
             const reservations = getAllReservations();
             
             if (reservations.length === 0) {
-                console.log("No reservations found.");
+                console.log("\nNo reservations found.");
             } else {
                 console.table(reservations);
             }
 
         } else if (choice === "3") {
-            const bookId = await ask("Enter book ID: ");
+            const bookId = await ask("\nEnter book ID: ");
 
             const queue = getQueueForBook(bookId);
 
             if (queue.length === 0) {
-                console.log("No reservations in the queue.");
+                console.log("\nNo reservations in the queue.");
             } else {
                 console.table(queue);
             }
 
         } else if (choice === "4") {
-            const memberId = await ask("Enter member ID: ");
+            const memberId = await ask("\nEnter member ID: ");
          
             const reservations = getReservationsOfMember(memberId);
         
             if (reservations.length === 0) {
-                console.log("No reservations found.");
+                console.log("\nNo reservations found.");
             } else {
                 console.table(reservations);
             }
             
         } else if (choice === "5") {
-            const reservationId = await ask("Enter reservation ID: ");
+            const reservationId = await ask("\nEnter reservation ID: ");
 
             const result = cancelReservation(reservationId);
 
-            console.log(result.message);
+            console.log("\n" + result.message);
 
         } else if (choice === "0") {
             back = true;
 
         } else {
-            console.log("Invalid choice. Please try again.");
+            console.log("\nInvalid choice. Please try again.");
         }
 
-        console.log("");
     } 
 }
