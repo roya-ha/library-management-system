@@ -1,6 +1,10 @@
 import { generateId } from "../../utils/idGenerator.js";
 import { getToday } from "../../utils/dateHelper.js";
-import { isNotEmpty, isValidPhone, isValidEmail } from "../../utils/validator.js";
+import {
+  isNotEmpty,
+  isValidPhone,
+  isValidEmail,
+} from "../../utils/validator.js";
 import { readData, writeData } from "../../utils/fileManager.js";
 
 function loadMembers() {
@@ -36,9 +40,7 @@ export function addMember(data) {
 
   const list = loadMembers();
 
-  const phoneExists = list.some(
-    (member) => member.phone === data.phone.trim()
-  );
+  const phoneExists = list.some((member) => member.phone === data.phone.trim());
 
   if (phoneExists) {
     return {
@@ -47,9 +49,7 @@ export function addMember(data) {
     };
   }
 
-  const emailExists = list.some(
-    (member) => member.email === data.email.trim()
-  );
+  const emailExists = list.some((member) => member.email === data.email.trim());
 
   if (emailExists) {
     return {
@@ -86,8 +86,8 @@ export function updateMember(id, data) {
   if (!member) {
     return { ok: false, message: "Member not found" };
   }
- 
-  if (data.fullName !== undefined) { 
+
+  if (data.fullName !== undefined) {
     if (!isNotEmpty(data.fullName)) {
       return { ok: false, message: "Name is required" };
     }
@@ -101,7 +101,7 @@ export function updateMember(id, data) {
     }
 
     const phoneExists = list.some(
-      (item) => item.phone === data.phone.trim() && item.id !== id
+      (item) => item.phone === data.phone.trim() && item.id !== id,
     );
 
     if (phoneExists) {
@@ -120,7 +120,7 @@ export function updateMember(id, data) {
     }
 
     const emailExists = list.some(
-      (item) => item.email === data.email.trim() && item.id !== id
+      (item) => item.email === data.email.trim() && item.id !== id,
     );
 
     if (emailExists) {
@@ -201,7 +201,7 @@ export function searchMembers(text) {
     (member) =>
       member.id.toLowerCase() === word ||
       member.fullName.toLowerCase().includes(word) ||
-      member.phone.includes(word)
+      member.phone.includes(word),
   );
 }
 
@@ -210,7 +210,19 @@ export function filterMembersByStatus(status) {
     return [];
   }
 
-  return loadMembers().filter(
-    (member) => member.status === status
-  );
+  return loadMembers().filter((member) => member.status === status);
+}
+
+export function getPaginatedMembers(page = 1, pageSize = 5) {
+  const members = loadMembers();
+  const totalPages = Math.ceil(members.length / pageSize) || 1;
+  const currentPage = Math.min(Math.max(1, page), totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+
+  return {
+    items: members.slice(startIndex, startIndex + pageSize),
+    currentPage,
+    totalPages,
+    totalItems: members.length,
+  };
 }

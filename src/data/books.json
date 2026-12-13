@@ -48,5 +48,155 @@
     "isbn": "978-1594631931",
     "totalCopies": 5,
     "availableCopies": 0
+  },
+  {
+    "id": "BOOK-0006",
+    "title": "A Thousand Splendid Suns",
+    "author": "Khaled Hosseini",
+    "genre": "Historical Fiction",
+    "year": 2007,
+    "isbn": "978-1594489501",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "BOOK-0007",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "genre": "Programming",
+    "year": 2008,
+    "isbn": "978-0132350884",
+    "totalCopies": 6,
+    "availableCopies": 5
+  },
+  {
+    "id": "BOOK-0008",
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "genre": "Programming",
+    "year": 2018,
+    "isbn": "978-1593279509",
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": "BOOK-0009",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "genre": "Self-Help",
+    "year": 2018,
+    "isbn": "978-0735211292",
+    "totalCopies": 7,
+    "availableCopies": 6
+  },
+  {
+    "id": "BOOK-0010",
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Dystopian",
+    "year": 1949,
+    "isbn": "978-0451524935",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "BOOK-0011",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Novel",
+    "year": 1988,
+    "isbn": "978-0062315007",
+    "totalCopies": 6,
+    "availableCopies": 6
+  },
+  {
+    "id": "BOOK-0012",
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "genre": "History",
+    "year": 2011,
+    "isbn": "978-0062316097",
+    "totalCopies": 3,
+    "availableCopies": 2
+  },
+  {
+    "id": "BOOK-0013",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "genre": "Programming",
+    "year": 1999,
+    "isbn": "978-0201616224",
+    "totalCopies": 3,
+    "availableCopies": 3
+  },
+  {
+    "id": "BOOK-0014",
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "genre": "Self-Help",
+    "year": 2016,
+    "isbn": "978-1455586691",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "BOOK-0015",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "year": 1937,
+    "isbn": "978-0547928227",
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": "BOOK-0016",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "genre": "Classic",
+    "year": 1866,
+    "isbn": "978-0143058144",
+    "totalCopies": 4,
+    "availableCopies": 4
+  },
+  {
+    "id": "BOOK-0017",
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupery",
+    "genre": "Novella",
+    "year": 1943,
+    "isbn": "978-0156012195",
+    "totalCopies": 5,
+    "availableCopies": 5
+  },
+  {
+    "id": "BOOK-0018",
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "genre": "Science",
+    "year": 1988,
+    "isbn": "978-0553380163",
+    "totalCopies": 3,
+    "availableCopies": 3
+  },
+  {
+    "id": "BOOK-0019",
+    "title": "You Don't Know JS",
+    "author": "Kyle Simpson",
+    "genre": "Programming",
+    "year": 2015,
+    "isbn": "978-1491904244",
+    "totalCopies": 6,
+    "availableCopies": 6
+  },
+  {
+    "id": "BOOK-0020",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "genre": "Finance",
+    "year": 2020,
+    "isbn": "978-0857197689",
+    "totalCopies": 5,
+    "availableCopies": 5
   }
 ]

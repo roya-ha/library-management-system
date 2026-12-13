@@ -19,7 +19,7 @@ export function searchBooks(query) {
       book.title.toLowerCase().includes(searchTerm) ||
       book.author.toLowerCase().includes(searchTerm) ||
       book.genre.toLowerCase().includes(searchTerm) ||
-      (book.isbn && book.isbn.toLowerCase().includes(searchTerm))
+      (book.isbn && book.isbn.toLowerCase().includes(searchTerm)),
   );
 }
 
@@ -249,5 +249,19 @@ export function getBookDetails(bookId) {
   return {
     ok: true,
     data: book,
+  };
+}
+
+export function getPaginatedBooks(page = 1, pageSize = 5) {
+  const books = readData("books.json");
+  const totalPages = Math.ceil(books.length / pageSize) || 1;
+  const currentPage = Math.min(Math.max(1, page), totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+
+  return {
+    items: books.slice(startIndex, startIndex + pageSize),
+    currentPage,
+    totalPages,
+    totalItems: books.length,
   };
 }
