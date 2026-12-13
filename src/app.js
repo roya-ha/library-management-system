@@ -101,7 +101,7 @@ async function main() {
       }
     }
 
-    console.log("Goodbye!");
+    console.log("Application closed!");
   } catch (error) {
     console.log("An error occurred: ", error.message);
   } finally {

@@ -73,7 +73,7 @@ export function addMember(data) {
 
   return {
     ok: true,
-    message: "Member added: " + member.id,
+    message: "Member added successfully!",
     data: member,
   };
 }
@@ -137,7 +137,7 @@ export function updateMember(id, data) {
 
   return {
     ok: true,
-    message: "Member updated successfully",
+    message: "Member updated successfully!",
     data: member,
   };
 }

@@ -37,7 +37,8 @@ export async function memberMenu(ask) {
 
       const result = addMember({ fullName, phone, email });
 
-      console.log("\n" + result.message);
+      console.table([result.data]);
+      console.log(result.message);
     } else if (choice === "2") {
       let page = 1;
       let viewingPage = true;
@@ -100,20 +101,23 @@ export async function memberMenu(ask) {
           email: email || member.email,
         });
 
-        console.log("\n" + result.message);
+        console.table([result.data]);
+        console.log(result.message);
       }
     } else if (choice === "5") {
       const id = await ask("\nEnter member ID: ");
 
       const result = deactivateMember(id);
 
-      console.log("\n" + result.message);
+      console.table([result.data]);
+      console.log(result.message);
     } else if (choice === "6") {
       const id = await ask("\nEnter member ID: ");
 
       const result = activateMember(id);
 
-      console.log("\n" + result.message);
+      console.table([result.data]);
+      console.log(result.message);
     } else if (choice === "7") {
       console.log("\n1. Active members");
       console.log("2. Inactive members");
